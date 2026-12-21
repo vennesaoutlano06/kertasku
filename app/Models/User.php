@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+        public function setoran(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Setoran::class);
+    }
 }
