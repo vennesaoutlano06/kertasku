@@ -1,20 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-@php
-    // Data contoh, nanti diganti data dari database
-    $statistik = [
-        'Total setoran' => '48 transaksi',
-        'Berat kertas' => '312 kg',
-        'Saldo nasabah' => 'Rp624.000',
-        'Total penarikan' => 'Rp210.000',
-    ];
-    $bulan = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    $berat = [28, 41, 39, 55, 67, 82];
-@endphp
-
 <h2 class="text-success fw-bold">Dashboard Admin KertasKu</h2>
-<p>Halo <strong>{{ auth()->user()->name }}</strong>. Angka di bawah masih data contoh.</p>
+<p>Halo <strong>{{ auth()->user()->name }}</strong>. Berikut ringkasan KertasKu.</p>
 
 <div class="row g-3 mb-3">
     @foreach ($statistik as $label => $nilai)
