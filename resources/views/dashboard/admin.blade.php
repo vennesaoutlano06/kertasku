@@ -14,6 +14,7 @@
         <a href="{{ route('admin.users.index') }}" class="btn btn-success">
         Kelola Pengguna
         </a>
+        <a href="{{ route('jenis-kertas.index') }}" class="btn btn-success">Kelola Jenis Kertas</a>
     </div>
 </div>
 @endsection

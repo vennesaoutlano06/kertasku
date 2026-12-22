@@ -39,3 +39,5 @@
         </table>
     </div>
 @endsection
+
+<a href="{{ url('/admin/dashboard') }}" class="btn btn-sm btn-outline-success mb-3">&larr; Dashboard</a>

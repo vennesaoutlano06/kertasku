@@ -50,12 +50,19 @@ class JenisKertasController extends Controller
         return back()->with('sukses', 'Jenis kertas dihapus.');
     }
 
-    private function validasi(Request $request): array
+        private function validasi(Request $request): array
     {
         return $request->validate([
             'nama' => 'required|string|max:100',
             'harga_per_kg' => 'required|integer|min:0|max:4294967295',
             'keterangan' => 'nullable|string',
+        ], [
+            'nama.required' => 'Nama jenis kertas wajib diisi.',
+            'nama.max' => 'Nama maksimal 100 karakter.',
+            'harga_per_kg.required' => 'Harga per kg wajib diisi.',
+            'harga_per_kg.integer' => 'Harga harus berupa angka bulat.',
+            'harga_per_kg.min' => 'Harga tidak boleh negatif.',
+            'harga_per_kg.max' => 'Harga terlalu besar.',
         ]);
     }
 }

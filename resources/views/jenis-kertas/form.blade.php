@@ -1,37 +1,32 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('judul') - KertasKu</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <nav class="navbar navbar-dark bg-success py-3">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ url('/admin/dashboard') }}">KertasKu</a>
-            <div class="d-flex align-items-center gap-3 text-white">
-                @auth
-                    <span>{{ auth()->user()->name }}
-                        <span class="badge bg-light text-success ms-1">{{ strtoupper(auth()->user()->role) }}</span>
-                    </span>
-                    @if (Route::has('logout'))
-                        <form method="POST" action="{{ route('logout') }}" class="m-0">
-                            @csrf
-                            <button class="btn btn-outline-light">Logout</button>
-                        </form>
-                    @endif
-                @endauth
-            </div>
-        </div>
-    </nav>
+@extends('jenis-kertas.layout')
 
-    <main class="container py-4">
-        <div class="card border-success shadow-sm">
-            <div class="card-body">
-                @yield('isi')
-            </div>
+@section('judul', 'Form Jenis Kertas')
+
+@section('isi')
+    <h1 class="h3 text-success fw-bold mb-3">{{ $jenisKertas->exists ? 'Ubah jenis kertas' : 'Tambah jenis kertas' }}</h1>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $pesan) <li>{{ $pesan }}</li> @endforeach
+            </ul>
         </div>
-    </main>
-</body>
-</html>
+    @endif
+
+    <form method="POST" action="{{ $jenisKertas->exists ? route('jenis-kertas.update', $jenisKertas) : route('jenis-kertas.store') }}">
+        @csrf
+        @if ($jenisKertas->exists) @method('PUT') @endif
+
+        <label for="nama" class="form-label">Nama</label>
+        <input id="nama" name="nama" maxlength="100" class="form-control mb-3" value="{{ old('nama', $jenisKertas->nama) }}">
+
+        <label for="harga" class="form-label">Harga per kg (Rp)</label>
+        <input id="harga" name="harga_per_kg" type="number" class="form-control mb-3" value="{{ old('harga_per_kg', $jenisKertas->harga_per_kg) }}">
+
+        <label for="keterangan" class="form-label">Keterangan (boleh kosong)</label>
+        <textarea id="keterangan" name="keterangan" class="form-control mb-3">{{ old('keterangan', $jenisKertas->keterangan) }}</textarea>
+
+        <button class="btn btn-success">Simpan</button>
+        <a href="{{ route('jenis-kertas.index') }}" class="btn btn-outline-secondary">Batal</a>
+    </form>
+@endsection
