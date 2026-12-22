@@ -21,7 +21,7 @@ class DetailSetoran extends Model
     {
         return [
             'berat_estimasi' => 'decimal:2',
-            'berat_aktual'   => 'decimal:2',
+            'berat_aktual' => 'decimal:2',
         ];
     }
 
