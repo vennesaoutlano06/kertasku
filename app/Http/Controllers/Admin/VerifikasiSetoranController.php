@@ -51,9 +51,9 @@ class VerifikasiSetoranController extends Controller
         abort_unless($setoran->status === 'menunggu', 422, 'Setoran ini sudah diproses.');
 
         $request->validate([
-            'berat_aktual'   => ['required', 'array'],
+            'berat_aktual' => ['required', 'array'],
             'berat_aktual.*' => ['required', 'numeric', 'min:0'],
-            'catatan_admin'  => ['nullable', 'string', 'max:500'],
+            'catatan_admin' => ['nullable', 'string', 'max:500'],
         ]);
 
         if (collect($request->berat_aktual)->sum() <= 0) {
@@ -75,19 +75,19 @@ class VerifikasiSetoranController extends Controller
             }
 
             $setoran->update([
-                'status'        => 'terverifikasi',
-                'total_nilai'   => $total,
+                'status' => 'terverifikasi',
+                'total_nilai' => $total,
                 'catatan_admin' => $request->catatan_admin,
             ]);
 
             // Catat saldo masuk (tabel saldo_mutasi dikelola George).
             // Setelah model SaldoMutasi masuk main, boleh diganti SaldoMutasi::create([...])
             DB::table('saldo_mutasi')->insert([
-                'user_id'    => $setoran->user_id,
-                'tipe'       => 'masuk',
-                'jumlah'     => $total,
-                'keterangan' => 'Setoran #' . $setoran->id,
-                'tanggal'    => now()->toDateString(),
+                'user_id' => $setoran->user_id,
+                'tipe' => 'masuk',
+                'jumlah' => $total,
+                'keterangan' => 'Setoran #'.$setoran->id,
+                'tanggal' => now()->toDateString(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -109,8 +109,8 @@ class VerifikasiSetoranController extends Controller
         ]);
 
         $setoran->update([
-            'status'        => 'ditolak',
-            'total_nilai'   => 0,
+            'status' => 'ditolak',
+            'total_nilai' => 0,
             'catatan_admin' => $request->catatan_admin,
         ]);
 

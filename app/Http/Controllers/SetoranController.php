@@ -36,10 +36,10 @@ class SetoranController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'tanggal'  => ['required', 'date'],
-            'foto'     => ['nullable', 'image', 'max:2048'],
-            'berat'    => ['required', 'array'],
-            'berat.*'  => ['nullable', 'numeric', 'min:0'],
+            'tanggal' => ['required', 'date'],
+            'foto' => ['nullable', 'image', 'max:2048'],
+            'berat' => ['required', 'array'],
+            'berat.*' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         // Ambil hanya jenis kertas yang beratnya diisi (> 0) dan memang ada di database
@@ -62,14 +62,14 @@ class SetoranController extends Controller
             $setoran = Setoran::create([
                 'user_id' => Auth::id(),
                 'tanggal' => $request->tanggal,
-                'foto'    => $fotoPath,
-                'status'  => 'menunggu',
+                'foto' => $fotoPath,
+                'status' => 'menunggu',
             ]);
 
             foreach ($berat as $jenisId => $kg) {
                 $setoran->detail()->create([
                     'jenis_kertas_id' => $jenisId,
-                    'berat_estimasi'  => $kg,
+                    'berat_estimasi' => $kg,
                 ]);
             }
         });
