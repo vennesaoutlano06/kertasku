@@ -15,9 +15,12 @@ class SetoranController extends Controller
         $setoran = Setoran::with('detail')
             ->where('user_id', Auth::id())
             ->latest()
-            ->get();
+            ->paginate(10);
 
-        return view('setoran.index', compact('setoran'));
+        // Peta id => nama jenis kertas, dipakai view untuk menampilkan nama
+        $namaJenis = DB::table('jenis_kertas')->pluck('nama', 'id');
+
+        return view('setoran.index', compact('setoran', 'namaJenis'));
     }
 
     // Form ajukan setoran
