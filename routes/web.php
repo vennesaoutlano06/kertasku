@@ -1,31 +1,26 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SetoranController;
 use App\Http\Controllers\Admin\VerifikasiSetoranController;
 
 Route::get('/', function () {
-    return view('welcome');
+    if (Auth::check()) {
+        return Auth::user()->isAdmin()
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('user.dashboard');
+    }
+
+    return redirect()->route('login');
 });
 
-// ===== MODUL SETORAN (Outlano) =====
-Route::middleware('auth')->prefix('setoran')->name('setoran.')->group(function () {
-    Route::get('/', [SetoranController::class, 'index'])->name('index');
-    Route::get('/create', [SetoranController::class, 'create'])->name('create');
-    Route::post('/', [SetoranController::class, 'store'])->name('store');
+// Halaman untuk yang belum login
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
 });
-
-Route::middleware('auth')->prefix('admin/setoran')->name('admin.setoran.')->group(function () {
-    Route::get('/', [VerifikasiSetoranController::class, 'index'])->name('index');
-    Route::get('/{setoran}', [VerifikasiSetoranController::class, 'show'])->name('show');
-    Route::post('/{setoran}/verifikasi', [VerifikasiSetoranController::class, 'verifikasi'])->name('verifikasi');
-    Route::post('/{setoran}/tolak', [VerifikasiSetoranController::class, 'tolak'])->name('tolak');
-});
-
-// ===== AKHIR MODUL SETORAN =====
-
-// Login sementara untuk development (hapus kalau login Titus sudah masuk main)
-if (app()->environment('local') && file_exists(base_path('routes/dev.php'))) {
-    require base_path('routes/dev.php');
-}
-
