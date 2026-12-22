@@ -3,37 +3,35 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Form Jenis Kertas - KertasKu</title>
-    <style>
-        body { font-family: system-ui, sans-serif; max-width: 480px; margin: 32px auto; padding: 0 16px; }
-        input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin: 4px 0 12px; }
-        .gagal { color: #a11; }
-    </style>
+    <title>@yield('judul') - KertasKu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>{{ $jenisKertas->exists ? 'Ubah jenis kertas' : 'Tambah jenis kertas' }}</h1>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-success py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url('/admin/dashboard') }}">KertasKu</a>
+            <div class="d-flex align-items-center gap-3 text-white">
+                @auth
+                    <span>{{ auth()->user()->name }}
+                        <span class="badge bg-light text-success ms-1">{{ strtoupper(auth()->user()->role) }}</span>
+                    </span>
+                    @if (Route::has('logout'))
+                        <form method="POST" action="{{ route('logout') }}" class="m-0">
+                            @csrf
+                            <button class="btn btn-outline-light">Logout</button>
+                        </form>
+                    @endif
+                @endauth
+            </div>
+        </div>
+    </nav>
 
-    @if ($errors->any())
-        <ul class="gagal">
-            @foreach ($errors->all() as $pesan) <li>{{ $pesan }}</li> @endforeach
-        </ul>
-    @endif
-
-    <form method="POST" action="{{ $jenisKertas->exists ? route('jenis-kertas.update', $jenisKertas) : route('jenis-kertas.store') }}">
-        @csrf
-        @if ($jenisKertas->exists) @method('PUT') @endif
-
-        <label for="nama">Nama</label>
-        <input id="nama" name="nama" maxlength="100" value="{{ old('nama', $jenisKertas->nama) }}">
-
-        <label for="harga">Harga per kg (Rp)</label>
-        <input id="harga" name="harga_per_kg" type="number" value="{{ old('harga_per_kg', $jenisKertas->harga_per_kg) }}">
-
-        <label for="keterangan">Keterangan (boleh kosong)</label>
-        <textarea id="keterangan" name="keterangan">{{ old('keterangan', $jenisKertas->keterangan) }}</textarea>
-
-        <button type="submit">Simpan</button>
-        <a href="{{ route('jenis-kertas.index') }}">Batal</a>
-    </form>
+    <main class="container py-4">
+        <div class="card border-success shadow-sm">
+            <div class="card-body">
+                @yield('isi')
+            </div>
+        </div>
+    </main>
 </body>
 </html>

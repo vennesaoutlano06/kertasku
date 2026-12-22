@@ -58,11 +58,11 @@ Route::middleware('auth')->group(function () {
             Route::get('/{setoran}', [VerifikasiSetoranController::class, 'show'])->name('show');
             Route::post('/{setoran}/verifikasi', [VerifikasiSetoranController::class, 'verifikasi'])->name('verifikasi');
             Route::post('/{setoran}/tolak', [VerifikasiSetoranController::class, 'tolak'])->name('tolak');
-
-        // CRUD Jenis Kertas Admin (Tegar)
-        Route::resource('jenis-kertas', \App\Http\Controllers\JenisKertasController::class)
-        ->parameters(['jenis-kertas' => 'jenisKertas'])
-        ->except('show');
         });
     });
+    // CRUD Jenis Kertas Admin (Tegar)
+        Route::resource('jenis-kertas', \App\Http\Controllers\JenisKertasController::class)
+            ->parameters(['jenis-kertas' => 'jenisKertas'])
+            ->except('show')
+            ->middleware(['auth', 'role:admin']);
 });
