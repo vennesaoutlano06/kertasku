@@ -6,6 +6,9 @@ use App\Http\Controllers\SetoranController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\PenarikanController as AdminPenarikanController;
+use App\Http\Controllers\PenarikanController;
+use App\Http\Controllers\SaldoController;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -41,6 +44,13 @@ Route::middleware('auth')->group(function () {
             Route::get('/create', [SetoranController::class, 'create'])->name('create');
             Route::post('/', [SetoranController::class, 'store'])->name('store');
         });
+
+        // Modul Saldo dan Penarikan User (George)
+        Route::get('/saldo', [SaldoController::class, 'index'])->name('saldo.index');
+        Route::prefix('penarikan')->name('penarikan.')->group(function () {
+            Route::get('/', [PenarikanController::class, 'index'])->name('index');
+            Route::post('/', [PenarikanController::class, 'store'])->name('store');
+        });
     });
 
     // Area Admin
@@ -59,8 +69,15 @@ Route::middleware('auth')->group(function () {
             Route::post('/{setoran}/verifikasi', [VerifikasiSetoranController::class, 'verifikasi'])->name('verifikasi');
             Route::post('/{setoran}/tolak', [VerifikasiSetoranController::class, 'tolak'])->name('tolak');
         });
+
+        // Persetujuan Penarikan (George)
+        Route::prefix('penarikan')->name('penarikan.')->group(function () {
+            Route::get('/', [AdminPenarikanController::class, 'index'])->name('index');
+            Route::post('/{penarikan}/setujui', [AdminPenarikanController::class, 'setujui'])->name('setujui');
+            Route::post('/{penarikan}/tolak', [AdminPenarikanController::class, 'tolak'])->name('tolak');
+        });
     });
-    // CRUD Jenis Kertas Admin (Tegar)
+        // CRUD Jenis Kertas Admin (Tegar)
         Route::resource('jenis-kertas', \App\Http\Controllers\JenisKertasController::class)
             ->parameters(['jenis-kertas' => 'jenisKertas'])
             ->except('show')
