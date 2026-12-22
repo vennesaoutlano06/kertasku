@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\VerifikasiSetoranController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SetoranController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SetoranController;
-use App\Http\Controllers\Admin\VerifikasiSetoranController;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -23,4 +23,41 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
+});
+
+// Halaman yang wajib login
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Area User (Nasabah)
+    Route::middleware('role:user')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('dashboard.user');
+        })->name('user.dashboard');
+
+        // Modul Setoran User (Outlano)
+        Route::prefix('setoran')->name('setoran.')->group(function () {
+            Route::get('/', [SetoranController::class, 'index'])->name('index');
+            Route::get('/create', [SetoranController::class, 'create'])->name('create');
+            Route::post('/', [SetoranController::class, 'store'])->name('store');
+        });
+    });
+
+    // Area Admin
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('dashboard.admin');
+        })->name('dashboard');
+
+        // CRUD Pengguna (Titus)
+        Route::resource('users', UserController::class)->except(['show']);
+
+        // Verifikasi Setoran Admin (Outlano)
+        Route::prefix('setoran')->name('setoran.')->group(function () {
+            Route::get('/', [VerifikasiSetoranController::class, 'index'])->name('index');
+            Route::get('/{setoran}', [VerifikasiSetoranController::class, 'show'])->name('show');
+            Route::post('/{setoran}/verifikasi', [VerifikasiSetoranController::class, 'verifikasi'])->name('verifikasi');
+            Route::post('/{setoran}/tolak', [VerifikasiSetoranController::class, 'tolak'])->name('tolak');
+        });
+    });
 });
