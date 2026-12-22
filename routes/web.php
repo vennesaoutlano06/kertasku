@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -30,7 +31,11 @@ Route::middleware('auth')->group(function () {
         return view('dashboard.user');
     })->name('user.dashboard');
 
-    Route::middleware('role:admin')->get('/admin/dashboard', function () {
-        return view('dashboard.admin');
-    })->name('admin.dashboard');
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('dashboard.admin');
+        })->name('dashboard');
+
+        Route::resource('users', UserController::class)->except(['show']);
+    });
 });
