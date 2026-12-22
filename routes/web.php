@@ -77,4 +77,9 @@ Route::middleware('auth')->group(function () {
             Route::post('/{penarikan}/tolak', [AdminPenarikanController::class, 'tolak'])->name('tolak');
         });
     });
+        // CRUD Jenis Kertas Admin (Tegar)
+        Route::resource('jenis-kertas', \App\Http\Controllers\JenisKertasController::class)
+            ->parameters(['jenis-kertas' => 'jenisKertas'])
+            ->except('show')
+            ->middleware(['auth', 'role:admin']);
 });
