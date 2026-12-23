@@ -20,6 +20,11 @@
     </div>
 </form>
 
+<div class="mb-3">
+    <a href="{{ route('admin.laporan.pdf', compact('dari', 'sampai')) }}" class="btn btn-success">Download PDF</a>
+    <a href="{{ route('admin.laporan.excel', compact('dari', 'sampai')) }}" class="btn btn-outline-success">Download Excel</a>
+</div>
+
 <div class="card border-success">
     <div class="card-body table-responsive">
         <table class="table">

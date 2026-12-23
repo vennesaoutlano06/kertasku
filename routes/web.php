@@ -57,6 +57,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+        Route::get('/laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
 
         // CRUD Pengguna (Titus)
         Route::resource('users', UserController::class)->except(['show']);
