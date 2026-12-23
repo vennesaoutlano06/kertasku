@@ -29,6 +29,7 @@
 <a href="{{ route('admin.users.index') }}" class="btn btn-success">Kelola Pengguna</a>
 <a href="{{ route('admin.setoran.index') }}" class="btn btn-outline-success">Verifikasi Setoran</a>
 <a href="{{ route('admin.penarikan.index') }}" class="btn btn-outline-success">Penarikan</a>
+<a href="{{ route('admin.laporan.index') }}" class="btn btn-outline-success">Laporan</a>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>

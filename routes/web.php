@@ -10,6 +10,7 @@ use App\Http\Controllers\SetoranController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -55,6 +56,7 @@ Route::middleware('auth')->group(function () {
     // Area Admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
         // CRUD Pengguna (Titus)
         Route::resource('users', UserController::class)->except(['show']);
