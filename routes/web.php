@@ -35,9 +35,7 @@ Route::middleware('auth')->group(function () {
 
     // Area User (Nasabah)
     Route::middleware('role:user')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboard.user');
-        })->name('user.dashboard');
+               Route::get('/dashboard', [DashboardController::class, 'user'])->name('user.dashboard');
 
         // Modul Setoran User (Outlano)
         Route::prefix('setoran')->name('setoran.')->group(function () {
