@@ -17,6 +17,8 @@
     @endforeach
 </div>
 
+@include('dashboard.dampak', ['kg' => $totalBerat])
+
 <div class="card border-success mb-3">
     <div class="card-body">
         <h5 class="text-success">Berat kertas per bulan (kg)</h5>

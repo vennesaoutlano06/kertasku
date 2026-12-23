@@ -39,7 +39,7 @@ class DashboardController extends Controller
             )->sum('berat_aktual');
         }
 
-        return view('dashboard.admin', compact('statistik', 'bulan', 'berat'));
+                return view('dashboard.admin', compact('statistik', 'bulan', 'berat', 'totalBerat'));
     }
 
         public function user()
@@ -71,6 +71,6 @@ class DashboardController extends Controller
             )->sum('berat_aktual');
         }
 
-        return view('dashboard.user', ['statistik' => $statistik, 'bulan' => $bulan, 'berat' => $data]);
+                return view('dashboard.user', ['statistik' => $statistik, 'bulan' => $bulan, 'berat' => $data, 'totalBerat' => $berat()->sum('berat_aktual')]);
     }
 }
