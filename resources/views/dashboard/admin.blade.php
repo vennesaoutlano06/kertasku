@@ -29,6 +29,7 @@
 </div>
 
 <a href="{{ route('admin.users.index') }}" class="btn btn-success">Kelola Pengguna</a>
+<a href="{{ route('jenis-kertas.index') }}" class="btn btn-outline-success">Kelola Jenis Kertas</a>
 <a href="{{ route('admin.setoran.index') }}" class="btn btn-outline-success">Verifikasi Setoran</a>
 <a href="{{ route('admin.penarikan.index') }}" class="btn btn-outline-success">Penarikan</a>
 <a href="{{ route('admin.laporan.index') }}" class="btn btn-outline-success">Laporan</a>
