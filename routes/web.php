@@ -1,14 +1,16 @@
 <?php
 
+use App\Http\Controllers\Admin\PenarikanController as AdminPenarikanController;
 use App\Http\Controllers\Admin\VerifikasiSetoranController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PenarikanController;
+use App\Http\Controllers\SaldoController;
 use App\Http\Controllers\SetoranController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\PenarikanController as AdminPenarikanController;
-use App\Http\Controllers\PenarikanController;
-use App\Http\Controllers\SaldoController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -34,9 +36,7 @@ Route::middleware('auth')->group(function () {
 
     // Area User (Nasabah)
     Route::middleware('role:user')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboard.user');
-        })->name('user.dashboard');
+               Route::get('/dashboard', [DashboardController::class, 'user'])->name('user.dashboard');
 
         // Modul Setoran User (Outlano)
         Route::prefix('setoran')->name('setoran.')->group(function () {
@@ -55,9 +55,10 @@ Route::middleware('auth')->group(function () {
 
     // Area Admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboard.admin');
-        })->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+        Route::get('/laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
 
         // CRUD Pengguna (Titus)
         Route::resource('users', UserController::class)->except(['show']);
