@@ -84,3 +84,7 @@ Route::middleware('auth')->group(function () {
             ->except('show')
             ->middleware(['auth', 'role:admin']);
 });
+
+foreach (glob(base_path('routes/modul/*.php')) as $berkas) {
+require $berkas;
+}
