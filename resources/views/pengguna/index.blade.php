@@ -35,7 +35,7 @@
                     <form method="POST" action="{{ route('pengguna.toggle', $u) }}">@csrf @method('PATCH')
                         <button class="text-xs font-semibold {{ $aktif ? 'text-emerald-600' : 'text-slate-400' }}">{{ $aktif ? '● Aktif' : '○ Nonaktif' }}</button>
                     </form>
-                    <form method="POST" action="{{ route('pengguna.destroy', $u) }}" onsubmit="return confirm('Hapus pengguna ini?')">@csrf @method('DELETE')
+                    <form method="POST" action="{{ route('pengguna.destroy', $u) }}" data-konfirmasi="Akun ini akan dihapus permanen.">@csrf @method('DELETE')
                         <button class="text-xs text-rose-600 font-medium hover:underline">Hapus</button>
                     </form>
                 </div>
@@ -62,7 +62,7 @@
                             </form>
                         </td>
                         <td class="td text-right">
-                            <form method="POST" action="{{ route('pengguna.destroy', $u) }}" onsubmit="return confirm('Hapus pengguna ini?')">@csrf @method('DELETE')
+                            <form method="POST" action="{{ route('pengguna.destroy', $u) }}" data-konfirmasi="Akun ini akan dihapus permanen.">@csrf @method('DELETE')
                                 <button class="text-xs text-rose-600 hover:underline font-medium">Hapus</button>
                             </form>
                         </td>

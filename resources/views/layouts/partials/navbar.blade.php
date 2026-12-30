@@ -10,6 +10,7 @@
         ['Cakupan Area',      'area',           'area*',       'semua'],
         ['Kelola Pengguna',   'pengguna.index', 'pengguna*',   'admin'],
         ['Kelola Website',    'website.edit',   'website*',    'admin'],
+        ['Rekap Pesanan',     'rekap.index',    'rekap*',      'admin'],
     ];
 
     $menu = array_filter($semuaMenu, function ($m) use ($user, $isAdmin) {

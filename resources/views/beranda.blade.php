@@ -8,7 +8,7 @@
 @endphp
 <div class="space-y-5 sm:space-y-8">
 
-    <x-hero badge="Platform Setoran & Penjemputan Kertas" title="Selamat Datang di KertasKu"
+    <x-hero badge="Platform Setoran &amp; Penjemputan Kertas" title="Selamat Datang di KertasKu"
             subtitle="Solusi cepat jual dan setor kertas bekas untuk perkantoran, percetakan, sekolah, dan rumah tangga di wilayah Sidoarjo dan Surabaya.">
         @if ($adaModal)
             <button type="button" onclick="bukaModal('modal-pesanan')"
@@ -17,7 +17,8 @@
             </button>
         @endif
         @if ($admin && $adaAuto)
-            <form method="POST" action="{{ route('pesanan.auto-update') }}" class="w-full sm:w-auto">
+            <form method="POST" action="{{ route('pesanan.auto-update') }}" class="w-full sm:w-auto"
+                  data-konfirmasi="Semua pesanan yang belum selesai akan dimajukan satu tahap dan pemiliknya dikirimi pesan personal.">
                 @csrf
                 <button class="w-full px-4 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs sm:text-sm transition border border-slate-500">
                     ⚡ Simulasikan Auto-Update
