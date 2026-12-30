@@ -43,7 +43,7 @@
                 <div class="flex items-center justify-between text-xs text-slate-600 pt-1">
                     <div class="truncate pr-2"><span class="font-semibold text-slate-700">{{ $p->metode }}:</span> {{ $p->alamat }}</div>
                     @if ($admin)
-                        <form method="POST" action="{{ route('pesanan.destroy', $p) }}" onsubmit="return confirm('Hapus pesanan {{ $p->kode }}?')">
+                        <form method="POST" action="{{ route('pesanan.destroy', $p) }}" data-konfirmasi="Pesanan {{ $p->kode }} akan dihapus permanen.">
                             @csrf @method('DELETE')
                             <button class="text-xs text-rose-600 font-semibold shrink-0 px-2 py-1 rounded hover:bg-rose-50">Hapus</button>
                         </form>
@@ -96,7 +96,7 @@
                         </td>
                         @if ($admin)
                             <td class="td text-right">
-                                <form method="POST" action="{{ route('pesanan.destroy', $p) }}" onsubmit="return confirm('Hapus pesanan {{ $p->kode }}?')">
+                                <form method="POST" action="{{ route('pesanan.destroy', $p) }}" data-konfirmasi="Pesanan {{ $p->kode }} akan dihapus permanen.">
                                     @csrf @method('DELETE')
                                     <button class="text-xs text-rose-600 hover:underline font-medium">Hapus</button>
                                 </form>

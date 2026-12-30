@@ -80,7 +80,23 @@
         &copy; {{ date('Y') }} KertasKu. Tugas Besar Pengembangan Aplikasi Web, Telkom University Surabaya.
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
     <script>
+        // Form yang punya atribut data-konfirmasi="..." akan meminta konfirmasi lewat SweetAlert2
+        // (kalau SweetAlert2 gagal dimuat, dipakai konfirmasi bawaan browser).
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            const teks = form.dataset ? form.dataset.konfirmasi : null;
+            if (!teks) return;
+            e.preventDefault();
+            if (!window.Swal) { if (confirm(teks)) form.submit(); return; }
+            Swal.fire({
+                title: 'Yakin?', text: teks, icon: 'warning',
+                showCancelButton: true, confirmButtonText: 'Ya, lanjutkan', cancelButtonText: 'Batal',
+                confirmButtonColor: '#059669', cancelButtonColor: '#64748b'
+            }).then(function (hasil) { if (hasil.isConfirmed) form.submit(); });
+        });
+
         function bukaModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
         function tutupModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
     </script>
